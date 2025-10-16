@@ -17,11 +17,24 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "recommended": true,
+      "style": {
+        "noNestedTernary": "off"
+      },
+      "complexity": {
+        "noUselessTernary": "off",
+        "noImportantStyles": "off"
+      }
     },
     "domains": {
       "next": "recommended",
       "react": "recommended"
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "single"
     }
   },
   "assist": {

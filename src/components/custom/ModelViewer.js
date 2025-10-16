@@ -1,7 +1,7 @@
 // components/ModelViewer.js
 'use client';
-import React, { useEffect } from 'react';
 import '@google/model-viewer';
+import { useEffect } from 'react';
 
 export default function ModelViewer(props) {
   useEffect(() => {
@@ -12,7 +12,7 @@ export default function ModelViewer(props) {
   return (
     <model-viewer
       {...props}
-      style={{ width: '100%', height: '600px', backgroundColor: "#c0c0c0" }}
+      style={{ width: '100%', height: '600px', backgroundColor: '#c0c0c0' }}
     />
   );
 }

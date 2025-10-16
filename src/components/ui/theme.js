@@ -1,13 +1,13 @@
-import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react"
+import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
 
 const customConfig = defineConfig({
   theme: {
     tokens: {
       colors: {
-        "smblue": { value: "#0030FF" },
+        smblue: { value: '#0030FF' },
       },
     },
   },
-})
+});
 
-export const system = createSystem(defaultConfig, customConfig)
+export const system = createSystem(defaultConfig, customConfig);

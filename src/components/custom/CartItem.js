@@ -1,6 +1,6 @@
-import { supabase } from "@/helper/supabase";
-import { Stack, Image, Text, Flex, Button, Spinner } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
+import { Button, Flex, Image, Spinner, Stack, Text } from '@chakra-ui/react';
+import { useEffect, useState } from 'react';
+import { supabase } from '@/helper/supabase';
 
 export default function CartItem({ data, onRemove }) {
   const [product, setProduct] = useState(null);
@@ -9,10 +9,10 @@ export default function CartItem({ data, onRemove }) {
   useEffect(() => {
     const getProduct = async () => {
       setLoading(true);
-      const { data: product, error } = await supabase
-        .from("products")
-        .select("*")
-        .eq("slug", data.product_id)
+      const { data: product } = await supabase
+        .from('products')
+        .select('*')
+        .eq('slug', data.product_id)
         .limit(1)
         .single();
 
@@ -24,15 +24,15 @@ export default function CartItem({ data, onRemove }) {
   }, [data.product_id]);
 
   const handleRemove = () => {
-    const storedCart = JSON.parse(localStorage.getItem("cart")) || [];
+    const storedCart = JSON.parse(localStorage.getItem('cart')) || [];
 
     // Filter out the item with this product_id
     const updatedCart = storedCart.filter(
-      (item) => item.product_id !== data.product_id
+      (item) => item.product_id !== data.product_id,
     );
 
     // Save back to localStorage
-    localStorage.setItem("cart", JSON.stringify(updatedCart));
+    localStorage.setItem('cart', JSON.stringify(updatedCart));
 
     // Optional: notify parent to re-render
     if (onRemove) onRemove(updatedCart);
@@ -40,44 +40,34 @@ export default function CartItem({ data, onRemove }) {
 
   if (loading) {
     return (
-      <Flex justify="center" align="center" p={4}>
-        <Spinner size="md" color="blue.500" />
+      <Flex justify='center' align='center' p={4}>
+        <Spinner size='md' color='blue.500' />
       </Flex>
     );
   }
 
   if (!product) {
     return (
-      <Flex justify="center" align="center" p={4}>
-        <Text color="red.500">Product not found.</Text>
+      <Flex justify='center' align='center' p={4}>
+        <Text color='red.500'>Product not found.</Text>
       </Flex>
     );
   }
 
   return (
-    <Flex
-      p={2}
-      gap={3}
-      alignItems="center"
-      borderBottom="1px solid lightgray"
-    >
-      <Image boxSize="80px" src={product.images?.[0]} alt={product.title} />
-      <Stack ml={4} mr="auto" spacing={1}>
-        <Text fontWeight="medium">{product.title}</Text>
-        <Text fontSize="sm" color="gray.600">
+    <Flex p={2} gap={3} alignItems='center' borderBottom='1px solid lightgray'>
+      <Image boxSize='80px' src={product.images?.[0]} alt={product.title} />
+      <Stack ml={4} mr='auto' spacing={1}>
+        <Text fontWeight='medium'>{product.title}</Text>
+        <Text fontSize='sm' color='gray.600'>
           Quantity: {data.quantity} @ PHP{product.price}
         </Text>
       </Stack>
-      <Stack align="end">
-        <Button
-          variant="link"
-          color="red.500"
-          size="xs"
-          onClick={handleRemove}
-        >
+      <Stack align='end'>
+        <Button variant='link' color='red.500' size='xs' onClick={handleRemove}>
           Remove
         </Button>
-        <Text fontWeight="bold">
+        <Text fontWeight='bold'>
           PHP {(product.price * data.quantity).toLocaleString()}
         </Text>
       </Stack>

@@ -1,6 +1,6 @@
-import formatTitle from "@/helper/slug";
-import { Breadcrumb } from "@chakra-ui/react";
-import Link from "next/link";
+import { Breadcrumb } from '@chakra-ui/react';
+import Link from 'next/link';
+import formatTitle from '@/helper/slug';
 
 export default function CustomBreadcrumb({ data = {}, ...props }) {
   return (
@@ -8,7 +8,7 @@ export default function CustomBreadcrumb({ data = {}, ...props }) {
       <Breadcrumb.List>
         {/* Root */}
         <Breadcrumb.Item>
-          <Link href="/">{formatTitle(data.root || "Home")}</Link>
+          <Link href='/'>{formatTitle(data.root || 'Home')}</Link>
         </Breadcrumb.Item>
 
         {/* First */}
